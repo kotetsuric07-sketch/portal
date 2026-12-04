@@ -44,7 +44,8 @@
     var i = kv.indexOf('=');
     if (i > 0) { try { q[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1)); } catch (e) {} }
   });
-  var base = (q.demo === '1' && DEMO.indexOf('__') < 0) ? DEMO : EXEC;
+  /* 2026-12-04 森さん承認: ?demo=1 が付いていても本番を開く(デモ用の入口は役目を終えた。古いアドレスで作ったホーム画面のアイコンも本番につながる) */
+  var base = EXEC;
   /* 2026-11-17 ポータルを開くたびに枠を作り直す(枠の中の履歴を残さない)。
      Safari が閉じたタブを戻すとき、前に開いていた「続けて入力」の画面が毎回出てしまうのを防ぐ */
   function load(again, full) {
